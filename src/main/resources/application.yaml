@@ -1,0 +1,33 @@
+server:
+  port: 8092
+
+spring:
+  application:
+    name: announcement-bff
+
+
+logging:
+  level:
+    root: INFO
+    com.example.announcementbff: DEBUG
+
+feign:
+  client:
+    config:
+      default:
+        connectTimeout: 5000
+        readTimeout: 5000
+        loggerLevel: full
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+
+  endpoint:
+    health:
+      show-details: always
+
+jwt:
+  secret: VmnZfyCc/UwGfzf6zpq2ck5P0ulz6cN9pt0LVdfk1TQ=
